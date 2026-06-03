@@ -1,0 +1,221 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Animated Portfolio</title>
+<link rel="stylesheet" href="port.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">My Portfolio</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+
+<img src="./SUNY.jpg" class="profile-img" alt="Profile Photo">
+
+<h1>Hello, I'm Amrithavarsh K V</h1>
+
+<p>Data Scientist • Data Analyst</p>
+
+<a class="btn" href="resume.pdf" download>Download Resume</a>
+
+<br><br>
+
+<a class="btn"
+   href="https://www.linkedin.com/in/amrithavars-k-v-7b8610339"
+   target="_blank">
+   LinkedIn Profile
+</a>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Me</h2>
+
+<div class="card">
+<h3>
+I am Amrithavarsh K V, a 3rd-year B.Sc. Computer Science student at MG College, Kannur University. I am passionate about Data Analytics and turning raw data into meaningful insights for better decision-making.
+<br><br>
+I have a strong foundation in Data Analysis, Advanced Excel, Statistical Analysis, Data Visualization, SQL, and DBMS, along with hands-on experience in Power BI and Tableau.
+<br><br>
+I am a motivated learner with strong problem-solving and communication skills, continuously improving my abilities to build a career as a professional Data Analyst in the data-driven world.
+</h3>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+
+<div class="cards">
+<div class="card">DATA ANALYSIS</div>
+<div class="card">ADVANCED EXCEL</div>
+<div class="card">DATA VISUALIZATION</div>
+<div class="card">STATISTICAL ANALYSIS</div>
+<div class="card">POWER BI</div>
+<div class="card">PROBLEM SOLVING</div>
+<div class="card">COMMUNICATION SKILLS</div>
+<div class="card">SQL</div>
+<div class="card">DBMS</div>
+<div class="card">TABLEAU</div>
+<div class="card">AI</div>
+<div class="card">PYTHON</div>
+<div class="card">AI ASSISTED VISUALIZATIONS</div>
+<div class="card">PROMPT CRAFTING</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projects</h2>
+
+<input type="text" id="title" placeholder="Project Title">
+
+<textarea id="desc" placeholder="Project Description"></textarea>
+
+<input type="file" id="image" accept="image/*">
+
+<button id="addBtn" onclick="addProject()">Add Project</button>
+
+<div id="list"></div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+
+<div class="contact-box">
+
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+
+<button>Send</button>
+
+</div>
+</section>
+
+<footer>
+© 2026 Amrithavarsh K V
+</footer>
+
+<script>
+
+let editProject = null;
+
+function addProject() {
+
+    let t = document.getElementById("title").value.trim();
+    let d = document.getElementById("desc").value.trim();
+    let imageFile = document.getElementById("image").files[0];
+
+    if (!t || !d) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (editProject) {
+
+        editProject.querySelector("h3").textContent = t;
+        editProject.querySelector("p").textContent = d;
+
+        if (imageFile) {
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                editProject.querySelector("img").src = e.target.result;
+            };
+
+            reader.readAsDataURL(imageFile);
+        }
+
+        editProject = null;
+        document.getElementById("addBtn").textContent = "Add Project";
+
+        clearFields();
+        return;
+    }
+
+    if (!imageFile) {
+        alert("Please select a project image");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        let div = document.createElement("div");
+        div.className = "project-item";
+
+        div.innerHTML = `
+            <img src="${e.target.result}"
+                 alt="Project Image"
+                 width="300">
+
+            <h3>${t}</h3>
+            <p>${d}</p>
+
+            <button onclick="editItem(this)">Update</button>
+            <button onclick="deleteItem(this)">Delete</button>
+        `;
+
+        document.getElementById("list").appendChild(div);
+
+        clearFields();
+    };
+
+    reader.readAsDataURL(imageFile);
+}
+
+function editItem(btn) {
+
+    let project = btn.parentElement;
+
+    document.getElementById("title").value =
+        project.querySelector("h3").textContent;
+
+    document.getElementById("desc").value =
+        project.querySelector("p").textContent;
+
+    editProject = project;
+
+    document.getElementById("addBtn").textContent = "Save Changes";
+}
+
+function deleteItem(btn) {
+
+    if (confirm("Delete this project?")) {
+        btn.parentElement.remove();
+    }
+}
+
+function clearFields() {
+
+    document.getElementById("title").value = "";
+    document.getElementById("desc").value = "";
+    document.getElementById("image").value = "";
+}
+
+</script>
+
+</body>
+</html>
+```
